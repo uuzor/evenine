@@ -1,0 +1,30 @@
+# deps + build
+node_modules/
+dist/
+
+# secrets (local only, never commit)
+server/.env
+.env
+*.pem
+*.key
+
+# runtime state / local DBs
+.mastra.db
+.mastra.db-*
+server/data/queue.json
+server/data/outbox.json
+server/data/snapshot.json
+server/data/followups.json
+server/data/loops.json
+server/data/categories.json
+server/data/focus.json
+server/data/triage.json
+server/data/recurring.json
+
+# sim proof screenshots (raw captures; curated views/ kept)
+server/sim-*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

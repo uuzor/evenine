@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+    <title>G2 Work Brief</title>
+    <style>
+      html, body {
+        margin: 0; height: 100%;
+        background: #232323; color: #E5E5E5;
+        font: 14px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+        overscroll-behavior: none;
+      }
+      #app { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+      h1 { font-size: 18px; margin: 0 0 4px; padding-left: 10px; border-left: 3px solid #3fa950; }
+      h1::before { content: '> '; color: #3fa950; }
+      p.sub { opacity: .7; margin: 0 0 16px; }
+      .card { background: #2e2e2e; border-radius: 12px; padding: 12px; margin: 10px 0; border-top: 1px solid #3fa950; }
+      .card > b::before { content: '─ '; color: #3fa950; }
+      .row { display: flex; gap: 8px; margin: 8px 0; }
+      input, button, select, textarea {
+        font: inherit; border-radius: 8px; border: 1px solid #444;
+        background: #1c1c1c; color: #E5E5E5; padding: 8px 10px;
+      }
+      button { background: #3fa950; border-color: #3fa950; cursor: pointer; }
+      button.ghost { background: transparent; }
+      code { background: #1c1c1c; padding: 2px 6px; border-radius: 6px; }
+      small { opacity: .65; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <h1>G2 Work Brief</h1>
+      <p class="sub">Track 04 — Glasses show one glance. Phone does setup + typing fallback.</p>
+
+      <div class="card">
+        <b>Start here</b>
+        <p><small>First glasses card is <b>Before</b>: the meeting moment, waiting/needs/staged counts, and one default action. No typing or voice needed to get value.</small></p>
+        <div class="row" role="navigation" aria-label="Glasses cards">
+          <button data-go="0">1 Ask</button>
+          <button data-go="1" class="ghost">2 Brief</button>
+          <button data-go="2" class="ghost">3 Meet</button>
+          <button data-go="3" class="ghost">4 Chase</button>
+          <button data-go="4" class="ghost">5 Inbox</button>
+          <button data-go="5" class="ghost">6 Act</button>
+        </div>
+        <small>
+          <b>Swipe</b> = next/previous card or option &nbsp; <b>Press</b> = pick the <code>&gt;</code> default &nbsp; <b>Double-press</b> = exit.<br/>
+          Markup: <code>&gt;</code> selected choice · one loop/mail per card · words always accompany icons.
+        </small>
+      </div>
+
+      <div class="card">
+        <b>Backend</b> <small>(keeps Gmail / Notion / AI keys off the glasses)</small>
+        <div class="row">
+          <input id="backendUrl" value="http://localhost:8787" style="flex:1" />
+          <button id="pingBtn" class="ghost">Ping</button>
+        </div>
+        <small id="pingOut">server/ runs on :8787 — mock data works with no keys.</small>
+      </div>
+
+      <div class="card">
+        <b>Pairing (no Google sign-in in WebView)</b>
+        <div class="row">
+          <input id="pairCode" placeholder="XXXX-XXXX from server" style="flex:1" />
+          <button id="pairBtn" class="ghost">Pair</button>
+        </div>
+        <small>Demo: any 9-char code pairs locally. Real OAuth happens server-side.</small>
+      </div>
+
+      <div class="card">
+        <b>Focus rules</b> <small>(only important work reaches Before)</small>
+        <div class="row">
+          <select id="focusType"><option value="person">Person</option><option value="keyword">Project/word</option></select>
+          <input id="focusValue" placeholder="e.g. Base44" style="flex:1" />
+          <button id="focusAdd">Add</button>
+        </div>
+        <div class="row">
+          <button id="focusQuiet" class="ghost">Quiet: focus only</button>
+          <small id="focusOut">Loading rules...</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <b>Remind me to reply</b> <small>(we watch the thread; a reply closes it)</small>
+        <div class="row">
+          <input id="loopPerson" placeholder="Ada" style="flex:1" />
+          <select id="loopDue"><option value="">48h default</option><option value="in 3 days">in 3 days</option><option value="in 1 week">in 1 week</option><option value="tomorrow">tomorrow</option></select>
+          <button id="loopBtn">Track</button>
+        </div>
+        <div id="loopOut"><small>Or say on the glasses: "Remind me to reply to Ada in 3 days." A reply auto-closes it.</small></div>
+      </div>
+
+      <div class="card">
+        <b>Meeting outcome</b> <small>(or say it on ASK)</small>
+        <div class="row">
+          <input id="outcomeText" placeholder="Aisha owns the deck by Friday" style="flex:1" />
+          <button id="outcomeBtn">Stage</button>
+        </div>
+        <div id="outcomeOut"><small>Stages a Notion task + follow-up email for approval. Nothing sends directly.</small></div>
+      </div>
+
+      <div class="card">
+        <b>Catch me up</b> <small>(AI summary first; detail only when you pick)</small>
+        <div class="row">
+          <button id="digestBtn">Summarize missed</button>
+          <input id="detailTarget" placeholder="Ada or 2" style="flex:1" />
+          <button id="detailBtn" class="ghost">More detail</button>
+        </div>
+        <div id="digestOut"><small>Glasses: say "What did I miss?" then "Tell me more about Ada."</small></div>
+      </div>
+
+      <div class="card">
+        <b>Views</b> <small>(same templates as voice: person · calendar · notes · slack · links)</small>
+        <div class="row">
+          <input id="personName" placeholder="Jane" style="flex:1" />
+          <button id="personBtn">From person</button>
+        </div>
+        <div class="row">
+          <button id="calViewBtn" class="ghost">Calendar</button>
+          <button id="notionViewBtn" class="ghost">Notion</button>
+          <button id="slackViewBtn" class="ghost">Slack</button>
+          <button id="relViewBtn" class="ghost">Links for open item</button>
+        </div>
+        <div class="row">
+          <input id="researchQ" placeholder="Research Q4 budget…" style="flex:1" />
+          <button id="researchBtn">Research</button>
+        </div>
+        <div id="viewsOut"><small>Pushes the collection to the glasses, titled.</small></div>
+      </div>
+
+      <div class="card">
+        <b>Display studio</b> <small>(G2 has one fixed font — style lives in frame · glow · rules · markers · print density. Applies live.)</small>
+        <div class="row">
+          <button data-disp="frame:classic">Classic</button>
+          <button data-disp="frame:soft" class="ghost">Soft</button>
+          <button data-disp="frame:heavy" class="ghost">Heavy</button>
+          <button data-disp="frame:none" class="ghost">None</button>
+        </div>
+        <div class="row">
+          <button data-disp="rule:light" class="ghost">Rule ─</button>
+          <button data-disp="rule:heavy" class="ghost">Rule ━</button>
+          <button data-disp="rule:dots" class="ghost">Rule ···</button>
+        </div>
+        <div class="row">
+          <button data-disp="glow:standard" class="ghost">Glow std</button>
+          <button data-disp="glow:high" class="ghost">Glow high</button>
+          <button data-disp="glow:night" class="ghost">Night</button>
+        </div>
+        <div class="row">
+          <button data-disp="marker:circles" class="ghost">●○</button>
+          <button data-disp="marker:blocks" class="ghost">■□</button>
+          <button data-disp="marker:stars" class="ghost">★☆</button>
+          <button data-disp="print:standard" class="ghost">Print std</button>
+          <button data-disp="print:large" class="ghost">Large print</button>
+        </div>
+        <div class="row">
+          <button data-disp="pace:slow" class="ghost">Read slow</button>
+          <button data-disp="pace:steady" class="ghost">Read steady</button>
+          <button data-disp="pace:fast" class="ghost">Read fast</button>
+        </div>
+        <div id="dispOut"><small>Frame changes rebuild the page (one flicker); the rest apply instantly.</small></div>
+      </div>
+
+      <div class="card">
+        <b>Ask your notes (Mastra + Nvidia)</b>
+        <div class="row">
+          <input id="q" placeholder="e.g. what did we decide on pricing?" style="flex:1" />
+          <button id="askBtn">Ask</button>
+        </div>
+        <div id="answer"><small>Voice on glasses → same agent + memory. Tap glasses to confirm actions.</small></div>
+      </div>
+
+      <div class="card">
+        <b>Voice → answer (full chain test)</b>
+        <div class="row">
+          <input id="vq" placeholder="e.g. what is my next meeting?" style="flex:1" />
+          <button id="vqBtn">Ask voice</button>
+        </div>
+        <div id="vqOut"><small>Glasses send PCM; here text takes the same agent path.</small></div>
+      </div>
+
+      <div class="card">
+        <b>Simulator controls (no ring in sim)</b>
+        <div class="row">
+          <button id="simApprove">Approve top</button>
+          <button id="simReject" class="ghost">Reject top</button>
+          <button id="simSnap" class="ghost">Snapshot</button>
+        </div>
+        <div id="simOut"><small>Glasses TAP cycles screens in the sim. Approve here = same as UP on glasses.</small></div>
+      </div>
+
+      <div class="card"><small>
+        Glasses controls: <code>SWIPE</code>=move within a card (pick list, options) or next/previous card at the edge ·
+        <code>PRESS</code>=open the <code>&gt;</code> item / run the card action ·
+        <code>LONG-PRESS</code>=hold-to-talk, jumps to Act from anywhere (hardware only; sim has no long-press input) ·
+        <code>DOUBLE-PRESS</code>=exit dialog (required).<br/>
+        Cards: <b>Ask</b>=streamed answers · <b>Brief</b>=3 ranked items, swipe previews on the right · <b>Meet</b>=this meeting · <b>Chase</b>=who owes you · <b>Inbox</b>=one message + its rule · <b>Act</b>=say it, see what's staged.<br/>
+        Run: <code>npm run dev</code> + <code>evenhub-simulator.cmd http://localhost:5173 --automation-port 9898</code>
+      </small></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

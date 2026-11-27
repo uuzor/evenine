@@ -1,0 +1,24 @@
+{
+  "package_id": "com.g2stock.workbrief",
+  "edition": "202601",
+  "name": "G2 Work Brief",
+  "version": "0.1.0",
+  "min_app_version": "2.2.10",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Sync Gmail/Calendar/Notion/AI via local backend proxy. No keys ship in the app.",
+      "whitelist": [
+        "http://localhost:8787",
+        "http://127.0.0.1:8787"
+      ]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Voice commands: reply, add task, move meeting. Raw PCM goes to your own server for STT."
+    }
+  ],
+  "supported_languages": ["en"]
+}
