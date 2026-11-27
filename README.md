@@ -54,33 +54,36 @@ TAP to ASK → speak (PCM buffered, ~5s cap) → ▲ Ask sends `/voice/answer` �
 
 Ask also answers with citations (`"Title" (Source) — snippet`), and `research <topic>` runs agent research: deterministic evidence gathering across Gmail, Notion, Slack, and Calendar, then one agent synthesis where every claim cites its evidence number. Results land as a titled collection with the same per-type actions as any other card.
 
-## Run
+## Run (judge quickstart: zero keys, full flow in the simulator)
 
 ```cmd
 npm install
 npm run server
 :: new terminal:
 npm run dev
-evenhub-simulator.cmd http://localhost:5173 --automation-port 9898
+evenhub-simulator.cmd http://localhost:5175 --automation-port 9897
 ```
 
-No keys needed — backend is mock-first. `Ping` in phone UI should return `{"ok":true}`.
+No keys needed — backend is mock-first (`Ping` in phone UI returns `{"ok":true}`; glasses show `SAMPLE` in the rail). `data-go` buttons 1–6 jump the glasses to any card. Hash deep-links drive scripted states without touching anything: `#go=brief` (glance), `#go=inbox`, `#go=detail`, `#research=budget` (agent research), `#askq=pricing` (streamed answer), `#frame=heavy` / `#marker=stars` (Display studio). All state-changing writes stage to the approval queue — dry-run default, nothing leaves the machine.
 
 Live keys (server only, never in app): copy `server/.env.example` → `server/.env`, set `OPENROUTER_API_KEY`, `GOOGLE_*`, `NOTION_TOKEN`, restart server. Whitelist stays `localhost:8787` in `app.json` (add prod URL before pack).
 
-## Pack / submit
+## Pack / submit (upload early — builds wait for review)
 
 ```cmd
 npm run build
 evenhub.cmd pack app.json dist -o out.ehpk
-evenhub.cmd ls
+evenhub login                    # interactive, once
+evenhub create out.ehpk --name "G2 Work Brief" --tagline "Glanceable work: ask, brief, act — nothing sends without a tap"
 ```
 
-Demo (3-min video): simulator split-screen: 1) NOW renders instantly → ▲ approves top item, 2) MAIL → ▼ next mail → ▲ sends draft, 3) ASK voice → answer on glasses. Show the `1/4` + dots orientation and phone Start-here screen buttons.
+Demo (3-min video): simulator split-screen, all on the lens box: 1) Brief — swipe moves the cursor, rail previews each item live, 2) open a mail — read draft — Review shows exactly what will send — hold countdown — receipt, 3) Ask a question — answer streams word-by-word with the citation in the rail. Show the `2/6` + dots orientation and the phone Start-here buttons.
 
-## What existed before Nov 23
+A team can submit up to 2 projects and every build waits for organizer review, so upload days before the deadline, not hours. Track: **04 (AI Assistants & Work)** only — Slack appears as a bonus source, but the core is Track 04 apps. Keep an eye on Discord DMs around Dec 1: top-20 projects pitch that evening in Discord (format TBA — prepare a 3-min live sim demo + slides backup). Winners announced Dec 3.
 
-Even Hub SDK/CLI/simulator + `evenhub-templates/minimal` event pattern (envelope check, exit mode 1, debounce). All work-brief logic, backend, UX is new for this hackathon.
+## Provenance (what existed before build week Nov 23–29)
+
+Even Hub SDK/CLI/simulator + `evenhub-templates/minimal` event pattern (envelope check, exit mode 1, debounce) + npm libraries (Mastra, googleapis, Notion client, Deepgram API). **All work-brief logic, backend, rules, research, streaming UI, and UX were built Nov 25–27 for this hackathon** — no pre-existing app code, no private stand-ins. The backend is mock-first: judges run the full glasses flow in the simulator with zero keys (offline cards say so on-lens); live Gmail/Calendar/Notion light up when `server/.env` is filled.
 
 ## Next TODOs (for judges: API gaps)
 
